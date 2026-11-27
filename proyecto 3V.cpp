@@ -125,7 +125,7 @@ void cargarAlumnos(ifstream& archivo, vector<Alumno>& alum){
     }
 
 }
-void cargarGrupos(ifstream& archivo, vector<Grupo>& grup){
+void cargarGrupos(ifstream& archivo, vector<Grupo>& grup){  // para grupos
     grup.clear(); 
     int cantidadGrup;
     archivo>> cantidadGrup;
@@ -140,7 +140,7 @@ void cargarGrupos(ifstream& archivo, vector<Grupo>& grup){
     }
 
 }
-void cargarMaestro(ifstream& archivo,vector<Maestro>& maes){
+void cargarMaestro(ifstream& archivo,vector<Maestro>& maes){ //para maestros
     maes.clear();
     int cantidadMaes;
     archivo>> cantidadMaes;
@@ -207,7 +207,8 @@ void registrarAlumnos( vector<Alumno>&alum, vector<Grupo>&grup){
         if (a.grupo == -1) {
             Grupo nuevo;
             nuevo.nombre = nombreGrupo;
-            nuevo.carrera = "";
+            cout<<"El grupo es nuevo.Ingrese la carrea"<<nombreGrupo<<": ";
+            getline(cin,nuevo.carrera);
             grup.push_back(nuevo);
             a.grupo = grup.size() - 1;
         }
@@ -286,10 +287,10 @@ void registrarMaestros(vector<Maestro>& maes , const vector<Grupo>& grup){
 }
 // este es el reporte que aparece en la terminal en el codigo  caso 4 reporte academico 
 void Reporte( const vector<Alumno>& alum, const  vector<Grupo>& grup, const vector<Maestro>& maes ){
-    cout<< " promedios de cada almumno "<<endl;
+    cout<< " promedios de cada alumno "<<endl;
             
     for(int i=0;i< (int)alum.size();i++){
-        cout<<alum[i].nombre<<"("<<alum[i].matricula<<")"<<"promedio:"<<promedioDe(alum[i])<<endl;
+        cout<< alum[i].nombre<< " ("<<alum[i].matricula<<")"<< "promedio:"<<promedioDe(alum[i])<<endl;
     }
        
             
@@ -371,7 +372,7 @@ void ReporteArchiv ( const vector<Alumno>& ordenados, const vector<Grupo>& grup,
         arch<<i + 1 <<" "<<ordenados[i].nombre
         << " | matricula: "<< ordenados[i].matricula
         <<"  | grupo: "<< nombreGrupo
-        <<". |Promedio:   "<<promedioDe(ordenados[i])<<endl;
+        <<"  |Promedio:   "<<promedioDe(ordenados[i])<<endl;
        }
        
     }
